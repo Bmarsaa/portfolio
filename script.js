@@ -4,7 +4,8 @@
 
 /* === 1. LANGUAGE SYSTEM === */
 const LANG_KEY = 'portfolio_lang';
-let currentLang = localStorage.getItem(LANG_KEY) || 'en';
+let currentLang = 'en';
+try { currentLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
 
 const langBtn   = document.getElementById('lang-btn');
 const langLabel = document.getElementById('lang-label');
@@ -20,7 +21,7 @@ function applyLang(lang) {
 
 langBtn.addEventListener('click', () => {
   currentLang = currentLang === 'en' ? 'fr' : 'en';
-  localStorage.setItem(LANG_KEY, currentLang);
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
   applyLang(currentLang);
   // Restart typewriter after lang change
   startTypewriter();
@@ -145,42 +146,3 @@ const skillObserver = new IntersectionObserver((entries) => {
 
 const skillsSection = document.getElementById('skills');
 if (skillsSection) skillObserver.observe(skillsSection);
-
-/* === 7. SKILL TO PROJECT NAVIGATION === */
-const skillToProjectMap = {
-  'Python': 'project-radio',
-  'C++': 'project-radio',
-  'JavaScript': 'project-web',
-  'HTML': 'project-web',
-  'CSS': 'project-web',
-  'SQL': 'project-database',
-  'Qt / C++': 'project-radio',
-  'Marionnet': 'project-network',
-  'Figma': 'project-agendsup',
-  'GanttProject': 'project-agendsup'
-};
-
-document.querySelectorAll('.skill-card').forEach(card => {
-  card.style.cursor = 'pointer';
-
-  card.addEventListener('click', () => {
-    const skillName = card.querySelector('span').textContent.trim();
-    const projectId = skillToProjectMap[skillName];
-
-    if (projectId) {
-      const targetProject = document.getElementById(projectId);
-      if (targetProject) {
-        // Scroll fluide vers le projet
-        targetProject.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        // Petit effet visuel pour montrer quel projet est concerné
-        targetProject.style.transition = 'outline 0.3s ease';
-        targetProject.style.outline = '2px solid var(--accent)';
-        
-        setTimeout(() => {
-          targetProject.style.outline = '2px solid transparent';
-        }, 2000);
-      }
-    }
-  });
-});

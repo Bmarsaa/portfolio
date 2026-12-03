@@ -573,12 +573,3 @@ footer p {
   .softskills-grid { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; align-items: center; }
 }
-
-.skill-card {
-  cursor: pointer;
-  user-select: none;
-}
-
-.skill-card:active {
-  transform: scale(0.95);
-}
