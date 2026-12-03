@@ -36,12 +36,14 @@ const phrases = {
   en: [
     'Full-Stack Developer in Training',
     'C++ · Python · JavaScript · SQL',
-    'Seeking a 10-week internship · April 2026',
+    'WinDev → Angular porting · GitHub Copilot · BMAD Method',
+    'Oracle → MariaDB migration · WinDev app overhaul',
   ],
   fr: [
     'Développeur Full-Stack en formation',
     'C++ · Python · JavaScript · SQL',
-    'Recherche un stage de 10 semaines · Avril 2026',
+    'Portage WinDev → Angular · GitHub Copilot · Méthode BMAD',
+    'Migration Oracle → MariaDB · Refonte application WinDev',
   ],
 };
 
@@ -146,3 +148,43 @@ const skillObserver = new IntersectionObserver((entries) => {
 
 const skillsSection = document.getElementById('skills');
 if (skillsSection) skillObserver.observe(skillsSection);
+
+/* === 7. SLIDE LIGHTBOX === */
+const thumbs   = Array.from(document.querySelectorAll('.slide-thumb'));
+const lightbox = document.getElementById('lightbox');
+const lbImg    = document.getElementById('lb-img');
+const lbCap    = document.getElementById('lb-cap');
+let lbIndex    = 0;
+let lastFocus  = null;
+
+function showSlide(i) {
+  lbIndex = (i + thumbs.length) % thumbs.length;
+  const t = thumbs[lbIndex];
+  lbImg.src = t.dataset.full;
+  const capEl = t.querySelector('.slide-cap');
+  lbImg.alt = capEl.textContent;
+  lbCap.textContent = capEl.textContent;
+}
+function openLightbox(i) {
+  lastFocus = document.activeElement;
+  showSlide(i);
+  lightbox.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lb-close').focus();
+}
+function closeLightbox() {
+  lightbox.hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+thumbs.forEach((t, i) => t.addEventListener('click', () => openLightbox(i)));
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-prev').addEventListener('click', () => showSlide(lbIndex - 1));
+document.getElementById('lb-next').addEventListener('click', () => showSlide(lbIndex + 1));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (lightbox.hidden) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') showSlide(lbIndex - 1);
+  if (e.key === 'ArrowRight') showSlide(lbIndex + 1);
+});
